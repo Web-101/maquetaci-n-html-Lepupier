@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* === RESET BÁSICO === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+     
+      color: #2C1A0E;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* === HEADER === */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 60px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #ffffff;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #2C1A0E;
+      text-decoration: none;
+    }
+
+    /* === NAV === */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #2C1A0E;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #ffffff;
+    }
+
+    .btn-unirse {
+      background-color: #8B4F12;
+      color: #ffffff !important;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    .btn-unirse:hover {
+      background-color: #6B3A0D;
+    }
+
+    .avatar-usuario {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #C8A870;
+      vertical-align: middle;
+    }
+
+    /* === MAIN === */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* === SECCIÓN HERO === */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      padding: 60px 0 50px;
+    }
+
+    .hero-imagen {
+      width: 340px;
+      min-width: 300px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .hero-texto h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #1A0F07;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-texto p {
+      font-size: 0.95rem;
+      color: #5A4030;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .btn-principal {
+      display: block;
+      background-color: #8B4F12;
+      color: #ffffff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .btn-principal:hover {
+      background-color: #6B3A0D;
+    }
+
+    /* === SECCIÓN: LIBRO DEL MES === */
+    #libro-del-mes {
+      padding: 40px 0;
+      border-top: 1px solid #E0D8CC;
+    }
+
+    #libro-del-mes h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1A0F07;
+      margin-bottom: 20px;
+    }
+
+    .libro-del-mes-contenido {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .libro-del-mes-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1A0F07;
+      margin-bottom: 8px;
+    }
+
+    .libro-del-mes-info p {
+      font-size: 0.88rem;
+      color: #5A4030;
+      max-width: 440px;
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .btn-secundario {
+      display: inline-block;
+      border: 1px solid #2C1A0E;
+      color: #2C1A0E;
+      padding: 8px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .btn-secundario:hover {
+      background-color: #2C1A0E;
+      color: #F5F0E8;
+    }
+
+    .portada-libro-mes {
+      width: 220px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    /* === SECCIÓN: PRÓXIMOS EVENTOS === */
+    #eventos {
+      padding: 40px 0;
+      border-top: 1px solid #E0D8CC;
+    }
+
+    #eventos h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1A0F07;
+      margin-bottom: 20px;
+    }
+
+    .lista-eventos {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    article.evento {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      background-color: #EDE8DE;
+      border-radius: 8px;
+    }
+
+    .evento-icono {
+      width: 38px;
+      height: 38px;
+      background-color: #D5CFC5;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .evento-info h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1A0F07;
+      margin-bottom: 2px;
+    }
+
+    .evento-info time {
+      font-size: 0.82rem;
+      color: #7A6050;
+    }
+
+    /* === SECCIÓN: LIBROS ANTERIORES === */
+    #libros-anteriores {
+      padding: 40px 0 60px;
+      border-top: 1px solid #E0D8CC;
+    }
+
+    #libros-anteriores h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1A0F07;
+      margin-bottom: 24px;
+    }
+
+    .grid-libros {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    article.tarjeta-libro {
+      width: 160px;
+    }
+
+    .tarjeta-libro img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .tarjeta-libro h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1A0F07;
+      margin-bottom: 2px;
+    }
+
+    .tarjeta-libro p {
+      font-size: 0.8rem;
+      color: #8B4F12;
+    }
+
+    /* === FOOTER === */
+    footer {
+      border-top: 1px solid #E0D8CC;
+      padding: 24px 40px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       HEADER  (encabezado de página)
+  ══════════════════════════════ -->
+  <header>
+
+    <a href="#" class="logo">
+      🌿 Book Club
+    </a>
+
+    <!-- Navegación principal -->
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#libros-anteriores">Libros</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#" class="btn-unirse">Unirse</a></li>
+        <li>
+          <img
+            class="avatar-usuario"
+            src="https://i.pravatar.cc/40?img=47"
+            alt="Foto de perfil del usuario"
+          />
+        </li>
+      </ul>
+    </nav>
+
+  </header>
+
+
+  <!-- ══════════════════════════════
+       CONTENIDO PRINCIPAL
+  ══════════════════════════════ -->
+  <main id="inicio">
+
+    <!-- ────────────────────────
+         Hero: bienvenida
+    ──────────────────────── -->
+    <section class="hero" aria-label="Bienvenida al Book Club">
+
+      <img
+        class="hero-imagen"
+        src="Imagen0.png"
+        alt="Pila de libros apoyados sobre una mesa de madera junto a una ventana"
+      />
+
+      <div class="hero-texto">
+        <h1>Descubre el placer de leer juntos</h1>
+        <p>
+          Nuestro club de lectura te invita a explorar nuevos mundos, compartir
+          ideas y conectar con otros amantes de los libros. Cada mes,
+          seleccionamos un libro fascinante para discutir y disfrutar.
+        </p>
+        <a href="#libro-del-mes" class="btn-principal">Ver el libro del mes</a>
+      </div>
+
+    </section>
+
+
+    <!-- ────────────────────────
+         Libro del Mes
+    ──────────────────────── -->
+    <section id="libro-del-mes" aria-labelledby="titulo-libro-mes">
+
+      <h2 id="titulo-libro-mes">Libro del Mes</h2>
+
+      <article class="libro-del-mes-contenido">
+
+        <div class="libro-del-mes-info">
+          <h3>El Jardín Secreto</h3>
+          <p>
+            Una joven descubre un jardín abandonado que guarda secretos y magia,
+            transformando su vida y la de quienes la rodean.
+          </p>
+          <a href="#" class="btn-secundario">Ver más</a>
+        </div>
+
+        <img
+          class="portada-libro-mes"
+          src="Imagen3.png"
+          alt="Portada del libro El Jardín Secreto con hojas verdes sobre fondo oscuro"
+        />
+
+      </article>
+
+    </section>
+
+
+    <!-- ────────────────────────
+         Próximos Eventos
+    ──────────────────────── -->
+    <section id="eventos" aria-labelledby="titulo-eventos">
+
+      <h2 id="titulo-eventos">Próximos Eventos</h2>
+
+      <div class="lista-eventos">
+
+        <article class="evento">
+          <div class="evento-icono" aria-hidden="true">📅</div>
+          <div class="evento-info">
+            <h3>Discusión sobre 'El Jardín Secreto'</h3>
+            <time datetime="2024-07-15T19:00">15 de julio, 19:00</time>
+          </div>
+        </article>
+
+        <article class="evento">
+          <div class="evento-icono" aria-hidden="true">📅</div>
+          <div class="evento-info">
+            <h3>Taller de escritura creativa</h3>
+            <time datetime="2024-07-22T18:00">22 de julio, 18:00</time>
+          </div>
+        </article>
+
+        <article class="evento">
+          <div class="evento-icono" aria-hidden="true">📅</div>
+          <div class="evento-info">
+            <h3>Noche de juegos de mesa literarios</h3>
+            <time datetime="2024-07-29T20:00">29 de julio, 20:00</time>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ────────────────────────
+         Libros Leídos Anteriores
+    ──────────────────────── -->
+    <section id="libros-anteriores" aria-labelledby="titulo-anteriores">
+
+      <h2 id="titulo-anteriores">Libros Leídos Anteriores Meses</h2>
+
+      <div class="grid-libros">
+
+        <article class="tarjeta-libro">
+          <img
+            src="Imagen.png"
+            alt="Portada del libro El Gran Gatsby de F. Scott Fitzgerald"
+          />
+          <h3>El Gran Esteban</h3>
+          <p>F. Scott Fitzgerald</p>
+        </article>
+
+        <article class="tarjeta-libro">
+          <img
+            src="Imagen1.png"
+            alt="Portada del libro Cien Años de Soledad de Gabriel García Márquez"
+          />
+          <h3>Cien Años de Soledad</h3>
+          <p>Gabriel García Márquez</p>
+        </article>
+
+        <article class="tarjeta-libro">
+          <img
+            src="Imagen2.png"
+            alt="Portada del libro Orgullo y Prejuicio de Jane Austen"
+          />
+          <h3>Orgullo y Prejuicio</h3>
+          <p>Jane Austen</p>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ══════════════════════════════
+       FOOTER  (pie de página)
+  ══════════════════════════════ -->
+  <footer>
+    <p>© 2024 Book Club. Todos los derechos reservados.</p>
+  </footer>
+
+
+</body>
+</html>
